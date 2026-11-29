@@ -104,12 +104,25 @@ type FlightSearchRows = Awaited<ReturnType<typeof fetchFlightLeg>>;
 
 export type FlightSearchItem = FlightSearchRows[number];
 
+export type SearchValuesProps = {
+  flightType: "domestic" | "international";
+  tripType: "one-way" | "round-trip" | "multi-city";
+  from: string;
+  to: string;
+  departureDate: string;
+  returnDate: string;
+  adult: number;
+  child: number;
+  infant: number;
+  cabinClass: CabinClassValue | null;
+};
+
 export default function useFlightResults() {
   const searchParams = useSearchParams();
 
-  const initialSearchValues = {
-    flightType: "",
-    tripType: "",
+  const initialSearchValues: SearchValuesProps = {
+    flightType: "international",
+    tripType: "one-way",
     from: "",
     to: "",
     departureDate: "",
@@ -117,7 +130,7 @@ export default function useFlightResults() {
     adult: 0,
     child: 0,
     infant: 0,
-    cabinClass: null as CabinClassValue | null,
+    cabinClass: null,
   };
 
   const [searchValues, setSearchValues] = useState(initialSearchValues);
@@ -151,8 +164,9 @@ export default function useFlightResults() {
         const infant = Number(searchParams.get("infant"));
 
         setSearchValues({
-          flightType: flightType ?? "",
-          tripType: tripType ?? "",
+          flightType:
+            (flightType as SearchValuesProps["flightType"]) ?? "international",
+          tripType: (tripType as SearchValuesProps["tripType"]) ?? "one-way",
           from: origin ?? "",
           to: destination ?? "",
           departureDate: departureDate ?? "",

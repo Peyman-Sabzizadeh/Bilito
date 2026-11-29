@@ -1,7 +1,7 @@
 "use client";
 
 import { useCabinClasses } from "@/_store/cabinClassStore";
-import useFlightResults from "../_hooks/useFlightResults";
+import { type SearchValuesProps } from "../_hooks/useFlightResults";
 import { useEffect } from "react";
 import {
   CalendarDaysIcon,
@@ -13,8 +13,15 @@ import {
 } from "lucide-react";
 import { Tooltip } from "@heroui/react";
 
-export default function FlightSearchInfo() {
-  const { searchValues } = useFlightResults();
+type FlightSearchInfoProps = {
+  searchValues: SearchValuesProps;
+  setIsEditingSearch: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+export default function FlightSearchInfo({
+  searchValues,
+  setIsEditingSearch,
+}: FlightSearchInfoProps) {
   const { fetchCabinClasses, cabinClasses, isFetched } = useCabinClasses();
 
   useEffect(() => {
@@ -52,7 +59,7 @@ export default function FlightSearchInfo() {
     : formatter.format(returnParsed);
 
   return (
-    <div className="md:text-gray-8 text-gray-9 -mt-5 flex items-center rounded-lg bg-white px-4 py-3 text-xs shadow-lg max-md:w-full max-md:justify-between max-md:font-medium md:-mt-9 md:gap-8 md:p-6 md:text-sm md:font-semibold">
+    <div className="md:text-gray-8 text-gray-9 m-auto -mt-5 flex w-fit items-center rounded-lg bg-white px-4 py-3 text-xs shadow-lg max-md:w-full max-md:justify-between max-md:font-medium md:-mt-9 md:gap-8 md:p-6 md:text-sm md:font-semibold">
       <div className="flex items-center gap-2.5 md:gap-8">
         <span className="flex items-center gap-1">
           <span className="flex items-center gap-1.5 max-md:hidden">
@@ -83,7 +90,10 @@ export default function FlightSearchInfo() {
       </div>
       <Tooltip delay={0}>
         <Tooltip.Trigger className="max-md:h-4.5">
-          <button className="md:bg-primary cursor-pointer md:rounded-lg md:px-3 md:py-2">
+          <button
+            className="md:bg-primary cursor-pointer md:rounded-lg md:px-3 md:py-2"
+            onClick={() => setIsEditingSearch(true)}
+          >
             <Edit
               className="text-primary size-4.5 md:text-white"
               strokeWidth={1.5}
