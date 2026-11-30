@@ -23,22 +23,24 @@ export default function FlightSearchForm() {
   };
   const props = { submitAttempted, isLoading };
   return (
-    <Form onSubmit={onSubmit}>
-      <FlightType />
-      <Separator className="-mt-0.5 h-0.5" />
-      <TripType />
-      <div className="flex w-full flex-col items-center gap-4 pt-6 md:flex-row md:pt-8">
-        <div className="flex w-full flex-2 flex-col gap-4 md:flex-row md:items-center md:gap-1">
-          <LocationSearch location="مبدا" {...props} />
-          <SwitchLocationButton />
-          <LocationSearch location="مقصد" {...props} />
+    <div className="md:border-gray-2 relative max-md:pt-4 md:-mt-28 md:rounded-lg md:border md:bg-white md:p-6 md:pb-8 md:shadow-lg">
+      <Form onSubmit={onSubmit}>
+        <FlightType />
+        <Separator className="-mt-0.5 h-0.5" />
+        <TripType />
+        <div className="flex w-full flex-col items-center gap-4 pt-6 md:flex-row md:pt-8">
+          <div className="flex w-full flex-2 flex-col gap-4 md:flex-row md:items-center md:gap-1">
+            <LocationSearch location="مبدا" {...props} />
+            <SwitchLocationButton />
+            <LocationSearch location="مقصد" {...props} />
+          </div>
+          <FlightDatePicker {...props} />
+          <FlightDateRangePicker {...props} />
+          <PassengerSelector {...props} />
+          <CabinClass {...props} />
+          <SearchButton isLoading={isLoading} />
         </div>
-        <FlightDatePicker {...props} />
-        <FlightDateRangePicker {...props} />
-        <PassengerSelector {...props} />
-        <CabinClass {...props} />
-        <SearchButton isLoading={isLoading} />
-      </div>
-    </Form>
+      </Form>
+    </div>
   );
 }

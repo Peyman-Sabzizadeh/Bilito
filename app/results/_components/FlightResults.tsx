@@ -11,20 +11,17 @@ export default function FlightResults() {
   const { outboundFlights, returnFlights, searchValues, isLoading, error } =
     useFlightResults();
 
-  const hasOutboundFlights = outboundFlights.length !== 0;
-  const hasReturnFlights = returnFlights.length !== 0;
-  const hasNoFlights = !hasOutboundFlights && !hasReturnFlights;
-
-  if (!isLoading && hasNoFlights) {
-    setIsEditingSearch(true);
-  }
+  const hasOutboundFlights = outboundFlights.length > 0;
+  const hasReturnFlights = returnFlights.length > 0;
+  const hasFlights = hasOutboundFlights || hasReturnFlights;
+  const showEditSearch = isEditingSearch || (!isLoading && !hasFlights);
 
   // Temporary
   console.log("Error: ", error);
 
   return (
     <div className="flex w-full flex-col">
-      {isEditingSearch ? (
+      {showEditSearch ? (
         <EditFlightSearch />
       ) : (
         <FlightSearchInfo
