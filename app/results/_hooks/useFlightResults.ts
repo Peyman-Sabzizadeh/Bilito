@@ -206,6 +206,10 @@ export default function useFlightResults() {
           throw new Error("تاریخ رفت و برگشت معتبر نیست.");
         }
 
+        if (isOneWay && returnDate) {
+          throw new Error("سفر یک طرفه نباید تاریخ برگشت داشته باشد.");
+        }
+
         if (flightType !== "domestic" && flightType !== "international") {
           throw new Error("نوع پرواز معتبر نیست.");
         }

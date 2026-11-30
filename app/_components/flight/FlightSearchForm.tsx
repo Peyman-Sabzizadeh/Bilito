@@ -13,13 +13,18 @@ import SearchButton from "./components/SearchButton";
 import useFlightSearchSubmit from "@/_hooks/useFlightSearchSubmit";
 import { useState } from "react";
 
-export default function FlightSearchForm() {
+type FlightSearchFormProps = {
+  onSearch?: () => void;
+};
+
+export default function FlightSearchForm({ onSearch }: FlightSearchFormProps) {
   const { handleSearchSubmit, isLoading } = useFlightSearchSubmit();
 
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const onSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
     setSubmitAttempted(true);
     handleSearchSubmit(event);
+    onSearch?.();
   };
   const props = { submitAttempted, isLoading };
   return (
