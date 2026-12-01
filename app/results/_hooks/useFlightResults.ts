@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/_utils/supabase/client";
 import { useSearchParams } from "next/navigation";
 import type { CabinClassValue } from "@/_types/cabinClass";
+import { toast } from "@heroui/react";
 
 const FLIGHT_SELECT = `
   id,
@@ -282,16 +283,29 @@ export default function useFlightResults() {
         if (isMounted) {
           setOutboundFlights(outboundResults);
           setReturnFlights(returnResults);
+
+          const noOutbound = outboundResults.length === 0;
+          const noReturn = isRoundTrip && returnResults.length === 0;
+
+          if (noOutbound && (isOneWay || noReturn)) {
+            throw new Error("پروازی با این مشخصات یافت نشد.");
+          } else if (noOutbound) {
+            throw new Error("پرواز رفتی پیدا نشد.");
+          } else if (noReturn) {
+            throw new Error("پرواز برگشتی پیدا نشد.");
+          }
         }
       } catch (error) {
         console.error("Flight search error:", error);
 
         if (isMounted) {
-          setError(
+          const message =
             error instanceof Error
               ? error.message
-              : "در جستجوی پروازها خطایی رخ داد. لطفاً دوباره تلاش کنید.",
-          );
+              : "در جستجوی پروازها خطایی رخ داد. لطفاً دوباره تلاش کنید.";
+
+          setError(message);
+          toast.danger(message);
         }
       } finally {
         if (isMounted) {
