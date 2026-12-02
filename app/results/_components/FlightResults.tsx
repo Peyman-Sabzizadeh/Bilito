@@ -5,6 +5,7 @@ import useFlightResults from "../_hooks/useFlightResults";
 import EditFlightSearch from "./EditFlightSearch";
 import FlightSearchInfo from "./FlightSearchInfo";
 import { Spinner } from "@heroui/react";
+import FlightFilters from "./FlightFilters";
 
 export default function FlightResults() {
   const [isEditingSearch, setIsEditingSearch] = useState(false);
@@ -38,6 +39,7 @@ export default function FlightResults() {
           setIsEditingSearch={setIsEditingSearch}
         />
       )}
+      <FlightFilters />
     </div>
   );
 }
