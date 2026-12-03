@@ -1,4 +1,5 @@
 import useCities from "@/_hooks/useCities";
+import { useFlightSearch } from "@/_store/flightSearchStore";
 import {
   Description,
   Label,
@@ -7,12 +8,22 @@ import {
   ListBoxItemIndicator,
 } from "@heroui/react";
 
-export default function LocationListBox() {
+type LocationListBoxProps = {
+  location: "مبدا" | "مقصد";
+};
+
+export default function LocationListBox({ location }: LocationListBoxProps) {
   const { cities } = useCities();
+  const flightType = useFlightSearch((state) => state.flightType);
+
+  const filteredCities =
+    location === "مقصد" && flightType === "international"
+      ? cities
+      : cities.filter((city) => city.country === "ایران");
 
   return (
     <ListBox>
-      {cities.map((city) => (
+      {filteredCities.map((city) => (
         <ListBoxItem
           key={city.id}
           id={city.name}
