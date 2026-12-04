@@ -27,7 +27,7 @@ const FLIGHT_SELECT = `
   total_seats,
   status,
   cabin_class,
-  airline:airlines (
+  airline:airlines!flights_airline_id_fkey (
     id,
     name,
     name_en,
@@ -244,12 +244,12 @@ export default function useFlightResults() {
           throw new Error("شهر مبدأ یا مقصد پیدا نشد یا نام آن تکراری است.");
         }
 
-        const originAirportIds = originCities[0].airports.map((airport) =>
-          Number(airport.id),
+        const originAirportIds = originCities[0].airports.map(
+          (airport) => airport.id,
         );
 
         const destinationAirportIds = destinationCities[0].airports.map(
-          (airport) => Number(airport.id),
+          (airport) => airport.id,
         );
 
         if (!originAirportIds.length || !destinationAirportIds.length) {

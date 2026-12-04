@@ -1,11 +1,6 @@
-export type CabinClassValue =
-  | "economy"
-  | "premium-economy"
-  | "comfort"
-  | "business"
-  | "premium-business"
-  | "first"
-  | "premium-first";
+import { Enums } from "./database";
+
+export type CabinClassValue = Enums<"cabin_class_value">;
 
 export type CabinClass = {
   value: CabinClassValue;

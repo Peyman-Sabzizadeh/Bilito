@@ -1,5 +1,6 @@
 import { createBrowserClient } from "@supabase/ssr";
+import type { Database } from "@/_types/database";
 import { supabaseKey, supabaseUrl } from "./config";
 
 export const createClient = () =>
-  createBrowserClient(supabaseUrl, supabaseKey);
+  createBrowserClient<Database>(supabaseUrl, supabaseKey);
