@@ -45,7 +45,7 @@ export default function FlightFilters() {
           </Accordion.Heading>
           <Accordion.Panel>
             <Accordion.Body className="text-gray-7">
-              بازه زمانی حرکت
+              لیست شرکت های هواپیمایی
             </Accordion.Body>
           </Accordion.Panel>
         </Accordion.Item>

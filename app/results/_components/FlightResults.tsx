@@ -10,7 +10,7 @@ import FlightFilters from "./FlightFilters";
 export default function FlightResults() {
   const [isEditingSearch, setIsEditingSearch] = useState(false);
 
-  const { outboundFlights, returnFlights, searchValues, isLoading } =
+  const { outboundFlights, returnFlights, searchValues, isLoading, error } =
     useFlightResults();
 
   const hasOutboundFlights = outboundFlights.length > 0;
@@ -36,6 +36,7 @@ export default function FlightResults() {
       ) : (
         <FlightSearchInfo
           searchValues={searchValues}
+          error={error}
           setIsEditingSearch={setIsEditingSearch}
         />
       )}

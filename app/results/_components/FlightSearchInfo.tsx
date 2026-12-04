@@ -15,11 +15,13 @@ import { Tooltip } from "@heroui/react";
 
 type FlightSearchInfoProps = {
   searchValues: SearchValuesProps;
+  error: string | null;
   setIsEditingSearch: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 export default function FlightSearchInfo({
   searchValues,
+  error,
   setIsEditingSearch,
 }: FlightSearchInfoProps) {
   const { fetchCabinClasses, cabinClasses, isFetched } = useCabinClasses();
@@ -76,8 +78,20 @@ export default function FlightSearchInfo({
           ) : (
             <CalendarDaysIcon className="size-4.5 max-md:hidden" />
           )}
-          <span>{departureDateFa}</span>
-          {returnDate && <span> ، {returnDateFa}</span>}
+          <span
+            className={error === "پرواز رفتی پیدا نشد." ? "line-through" : ""}
+          >
+            {departureDateFa}
+          </span>
+          {returnDate && (
+            <span
+              className={
+                error === "پرواز برگشتی پیدا نشد." ? "line-through" : ""
+              }
+            >
+              ، {returnDateFa}
+            </span>
+          )}
         </span>
         <span className="flex md:gap-1.5">
           <UserPlus2 className="size-4.5 max-md:hidden" />
@@ -91,6 +105,7 @@ export default function FlightSearchInfo({
       <Tooltip delay={0}>
         <Tooltip.Trigger className="max-md:h-4.5">
           <button
+            aria-label="ویرایش جستجو"
             className="md:bg-primary cursor-pointer md:rounded-lg md:px-3 md:py-2"
             onClick={() => setIsEditingSearch(true)}
           >
@@ -102,7 +117,7 @@ export default function FlightSearchInfo({
         </Tooltip.Trigger>
         <Tooltip.Content showArrow placement="top">
           <Tooltip.Arrow />
-          <p className="text-gray-7 font-medium">ویرایش اطلاعات</p>
+          <p className="text-gray-7 font-medium">ویرایش جستجو</p>
         </Tooltip.Content>
       </Tooltip>
     </div>
