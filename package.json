@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "gen:supabase": "supabase gen types typescript --remote=kuckpntxetrdeqzdanbj --schema public > app/_types/database.ts"
   },
   "dependencies": {
     "@heroui/react": "^3.1.0",
