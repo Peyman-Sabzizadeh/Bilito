@@ -56,7 +56,7 @@ export default function LocationSearch({
       <AutocompletePopover placement="top" className="h-80 w-60">
         <AutocompleteFilter filter={contains}>
           <LocationSearchField />
-          <LocationListBox location={location} />
+          <LocationListBox />
         </AutocompleteFilter>
       </AutocompletePopover>
       <div className="relative">
