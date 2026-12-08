@@ -14,14 +14,16 @@ import { useFlightSearch } from "@/_store/flightSearchStore";
 
 type FlightDateRangePickerProps = {
   submitAttempted: boolean;
-  isLoading: boolean
+  isLoading: boolean;
 };
 
 export default function FlightDateRangePicker({
   submitAttempted,
-  isLoading
+  isLoading,
 }: FlightDateRangePickerProps) {
-  const { tripType, rangeDate, setRangeDate } = useFlightSearch();
+  const tripType = useFlightSearch((state) => state.tripType);
+  const rangeDate = useFlightSearch((state) => state.rangeDate);
+  const setRangeDate = useFlightSearch((state) => state.setRangeDate);
   const isRoundTrip = tripType === "round-trip";
   const startPersianDate = rangeDate
     ? toJalaali(

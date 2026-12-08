@@ -4,7 +4,9 @@ import { RadioGroup, Radio } from "@heroui/react";
 import { useFlightSearch } from "@/_store/flightSearchStore";
 
 export default function TripType() {
-  const { tripType, setTripType } = useFlightSearch();
+  const tripType = useFlightSearch((state) => state.tripType);
+  const setTripType = useFlightSearch((state) => state.setTripType);
+
   return (
     <RadioGroup
       aria-label="Trip type"

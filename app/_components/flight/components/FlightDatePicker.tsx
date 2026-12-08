@@ -14,14 +14,16 @@ import { useRef } from "react";
 
 type FlightDatePickerProps = {
   submitAttempted: boolean;
-  isLoading: boolean
+  isLoading: boolean;
 };
 
 export default function FlightDatePicker({
   submitAttempted,
-  isLoading
+  isLoading,
 }: FlightDatePickerProps) {
-  const { tripType, departureDate, setDepartureDate } = useFlightSearch();
+  const tripType = useFlightSearch((state) => state.tripType);
+  const departureDate = useFlightSearch((state) => state.departureDate);
+  const setDepartureDate = useFlightSearch((state) => state.setDepartureDate);
   const isOneWay = tripType === "one-way";
   const persianDate = departureDate
     ? toJalaali(departureDate.year, departureDate.month, departureDate.day)

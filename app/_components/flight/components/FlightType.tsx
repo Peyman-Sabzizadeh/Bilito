@@ -5,7 +5,8 @@ import { Tabs } from "@heroui/react";
 import { Plane } from "lucide-react";
 
 export default function FlightType() {
-  const { flightType, setFlightType } = useFlightSearch();
+  const flightType = useFlightSearch((state) => state.flightType);
+  const setFlightType = useFlightSearch((state) => state.setFlightType);
   return (
     <Tabs
       variant="secondary"
