@@ -12,6 +12,7 @@ import {
   UserPlus2,
 } from "lucide-react";
 import { Tooltip } from "@heroui/react";
+import useCabinClassLabel from "../_hooks/useCabinClassLabel";
 
 type FlightSearchInfoProps = {
   searchValues: SearchValuesProps;
@@ -24,11 +25,12 @@ export default function FlightSearchInfo({
   error,
   setIsEditingSearch,
 }: FlightSearchInfoProps) {
-  const { fetchCabinClasses, cabinClasses, isFetched } = useCabinClasses();
+  const fetchCabinClasses = useCabinClasses((state) => state.fetchCabinClasses);
+  const cabinClasses = useCabinClasses((state) => state.cabinClasses);
 
   useEffect(() => {
-    if (!isFetched) fetchCabinClasses();
-  }, [fetchCabinClasses, isFetched]);
+    fetchCabinClasses();
+  }, [fetchCabinClasses]);
 
   const {
     from,
@@ -42,9 +44,7 @@ export default function FlightSearchInfo({
   } = searchValues;
   const passengers = adult + child + infant;
 
-  const cabinClassLabel = cabinClasses.find(
-    (item) => item.value === cabinClass,
-  )?.class;
+  const cabinClassLabel = useCabinClassLabel(cabinClass ?? "—");
 
   const formatter = new Intl.DateTimeFormat("fa-IR-u-nu-latn", {
     day: "numeric",

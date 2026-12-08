@@ -15,13 +15,15 @@ export default function CabinClass({
   submitAttempted,
   isLoading,
 }: CabinClassProps) {
-  const { fetchCabinClasses, cabinClasses, isFetched } = useCabinClasses();
-  const { cabinClass, setCabinClass } = useFlightSearch();
+  const fetchCabinClasses = useCabinClasses((state) => state.fetchCabinClasses);
+  const cabinClasses = useCabinClasses((state) => state.cabinClasses);
+  const cabinClass = useFlightSearch((state) => state.cabinClass);
+  const setCabinClass = useFlightSearch((state) => state.setCabinClass);
   const isInvalid = !cabinClass && submitAttempted;
 
   useEffect(() => {
-    if (!isFetched) fetchCabinClasses();
-  }, [fetchCabinClasses, isFetched]);
+    fetchCabinClasses();
+  }, [fetchCabinClasses]);
 
   return (
     <Select
