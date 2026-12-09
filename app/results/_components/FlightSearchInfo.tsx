@@ -1,8 +1,6 @@
 "use client";
 
-import { useCabinClasses } from "@/_store/cabinClassStore";
 import { type SearchValuesProps } from "../_hooks/useFlightResults";
-import { useEffect } from "react";
 import {
   CalendarDaysIcon,
   CalendarRange,
@@ -25,13 +23,6 @@ export default function FlightSearchInfo({
   error,
   setIsEditingSearch,
 }: FlightSearchInfoProps) {
-  const fetchCabinClasses = useCabinClasses((state) => state.fetchCabinClasses);
-  const cabinClasses = useCabinClasses((state) => state.cabinClasses);
-
-  useEffect(() => {
-    fetchCabinClasses();
-  }, [fetchCabinClasses]);
-
   const {
     from,
     to,

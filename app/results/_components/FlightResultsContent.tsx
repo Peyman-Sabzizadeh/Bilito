@@ -6,6 +6,7 @@ import EditFlightSearch from "./EditFlightSearch";
 import FlightSearchInfo from "./FlightSearchInfo";
 import FlightFilters from "./FlightFilters";
 import FlightCard from "./FlightCard";
+import FlightLegTab from "./FlightLegTab";
 
 type FlightResultsContentProps = ReturnType<typeof useFlightResults>;
 
@@ -108,22 +109,20 @@ export default function FlightResultsContent({
           </div>
           <div className="flex flex-col gap-4 md:gap-6">
             {tripType === "round-trip" && (
-              <div className="flex gap-2 max-md:justify-between md:gap-4">
-                <button
+              <div className="flex gap-2 text-xs max-md:justify-between md:gap-4 md:text-sm">
+                <FlightLegTab
+                  leg="outbound"
+                  flight={selectedOutbound}
+                  isActive={activeLeg === "outbound"}
                   onClick={() => setActiveLeg("outbound")}
-                  className={`${activeLeg === "outbound" ? "bg-gray-2" : "bg-gray-1"} rounded-lg border p-2`}
-                >
-                  پرواز رفت
-                  {selectedOutbound && " ✓"}
-                </button>
-                <button
+                />
+                <FlightLegTab
+                  leg="return"
+                  flight={selectedReturn}
                   disabled={!selectedOutbound}
+                  isActive={activeLeg === "return"}
                   onClick={() => setActiveLeg("return")}
-                  className={`${activeLeg === "return" ? "bg-gray-2" : "disabled:cursor-not-allowed disabled:opacity-50"} rounded-lg border p-2`}
-                >
-                  پرواز برگشت
-                  {selectedReturn && " ✓"}
-                </button>
+                />
               </div>
             )}
 

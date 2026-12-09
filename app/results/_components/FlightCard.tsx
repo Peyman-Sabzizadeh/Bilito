@@ -99,6 +99,7 @@ export default function FlightCard({
           </div>
           <button
             onClick={onSelect}
+            disabled={isSelected}
             className={`${isSelected ? "bg-success" : "bg-primary hover:bg-shade-1 cursor-pointer"} rounded-lg py-2 text-sm text-white max-md:w-full max-md:font-light md:w-40`}
           >
             {isSelected ? "انتخاب شد" : selectLabel}
