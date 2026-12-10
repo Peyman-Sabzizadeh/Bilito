@@ -1,5 +1,6 @@
 import { Plane } from "lucide-react";
 import type { FlightSearchItem } from "../_hooks/useFlightResults";
+import { formatFullDate } from "../_utils/formatDate";
 
 type FlightLegTabProps = {
   leg: "outbound" | "return";
@@ -17,18 +18,6 @@ export default function FlightLegTab({
   onClick,
 }: FlightLegTabProps) {
   const title = leg === "outbound" ? "پرواز رفت" : "پرواز برگشت";
-
-  const formatter = new Intl.DateTimeFormat("fa-IR-u-nu-latn", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    timeZone: "UTC",
-  });
-  const formatDate = (date?: string | null) => {
-    const parsed = new Date(date ?? "");
-    return Number.isNaN(parsed.getTime()) ? "—" : formatter.format(parsed);
-  };
-
   const stateClass = isActive
     ? "border-primary bg-tint-1 ring-primary ring-0.5"
     : flight
@@ -45,7 +34,7 @@ export default function FlightLegTab({
       <span className="flex w-full justify-between">
         <span className="text-gray-8 font-semibold">{title}</span>
         <span className={!flight ? "hidden" : "font-medium"}>
-          {formatDate(flight?.flight_date)}
+          {formatFullDate(flight?.flight_date)}
         </span>
       </span>
       {!flight ? (

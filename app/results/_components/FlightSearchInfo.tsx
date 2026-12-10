@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Tooltip } from "@heroui/react";
 import useCabinClassLabel from "../_hooks/useCabinClassLabel";
+import { formatShortDate } from "../_utils/formatDate";
 
 type FlightSearchInfoProps = {
   searchValues: SearchValuesProps;
@@ -34,22 +35,9 @@ export default function FlightSearchInfo({
     cabinClass,
   } = searchValues;
   const passengers = adult + child + infant;
-
   const cabinClassLabel = useCabinClassLabel(cabinClass ?? "—");
-
-  const formatter = new Intl.DateTimeFormat("fa-IR-u-nu-latn", {
-    day: "numeric",
-    month: "long",
-    timeZone: "UTC",
-  });
-  const departureParsed = new Date(departureDate ?? "");
-  const returnParsed = new Date(returnDate ?? "");
-  const departureDateFa = Number.isNaN(departureParsed.getTime())
-    ? "—"
-    : formatter.format(departureParsed);
-  const returnDateFa = Number.isNaN(returnParsed.getTime())
-    ? "—"
-    : formatter.format(returnParsed);
+  const departureDateFa = formatShortDate(departureDate);
+  const returnDateFa = formatShortDate(returnDate);
 
   return (
     <div className="md:text-gray-8 text-gray-9 m-auto -mt-5 flex w-fit items-center rounded-lg bg-white px-4 py-3 text-xs shadow-lg max-md:w-full max-md:justify-between max-md:font-medium md:-mt-9 md:gap-8 md:p-6 md:text-sm md:font-semibold">
