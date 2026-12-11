@@ -7,6 +7,7 @@ import FlightSearchInfo from "./FlightSearchInfo";
 import FlightFilters from "./FlightFilters";
 import FlightCard from "./FlightCard";
 import FlightLegTab from "./FlightLegTab";
+import FlightSelectionAction from "./FlightSelectionAction";
 
 type FlightResultsContentProps = ReturnType<typeof useFlightResults>;
 
@@ -63,8 +64,24 @@ export default function FlightResultsContent({
     infant * flight.infant_price_toman;
 
   const isRoundTrip = tripType === "round-trip";
+
+  const outboundPrice = selectedOutbound
+    ? calcTotalPrice(selectedOutbound, adult, child, infant)
+    : 0;
+
+  const returnPrice =
+    isRoundTrip && selectedReturn
+      ? calcTotalPrice(selectedReturn, adult, child, infant)
+      : 0;
+
+  const totalPrice = outboundPrice + returnPrice;
+
+  const handleContinue = () => {
+    console.log({ selectedOutbound, selectedReturn, totalPrice });
+  };
+
   const selectLabel = !isRoundTrip
-    ? "رزرو بلیت"
+    ? "انتخاب پرواز"
     : activeLeg === "outbound"
       ? "انتخاب پرواز رفت"
       : "انتخاب پرواز برگشت";
@@ -150,6 +167,12 @@ export default function FlightResultsContent({
           </div>
         </main>
       </div>
+      <FlightSelectionAction
+        totalPrice={totalPrice}
+        totalPassengers={totalPassengers}
+        isVisible={isSelectionComplete}
+        onContinue={handleContinue}
+      />
     </div>
   );
 }
