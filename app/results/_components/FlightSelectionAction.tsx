@@ -13,7 +13,7 @@ export default function FlightSelectionAction({
 }: FlightSelectionActionProps) {
   return (
     <div
-      className={`${isVisible ? "visible translate-y-0 opacity-100" : "invisible translate-y-[calc(100%+3rem)] opacity-0"} bg-gray-1 ease-out-fluid fixed inset-x-3 bottom-3 z-50 mx-auto rounded-lg border p-4 shadow-xl/20 backdrop-blur-md transition-[translate,opacity,visibility] duration-500 motion-reduce:transition-none md:w-200`}
+      className={`${isVisible ? "visible translate-y-0 opacity-100" : "invisible translate-y-[calc(100%+3rem)] opacity-0"} bg-gray-1 ease-out-fluid fixed inset-x-3 bottom-3 z-50 mx-auto rounded-lg border p-4 shadow-xl/20 backdrop-blur-md transition-[translate,opacity,visibility] duration-500 motion-reduce:transition-none md:w-170`}
     >
       <div className="flex items-center justify-between gap-4">
         <div className="flex flex-col gap-1">

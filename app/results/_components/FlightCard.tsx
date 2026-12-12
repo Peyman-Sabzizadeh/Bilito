@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FlightSearchItem } from "../_hooks/useFlightResults";
 import { Briefcase, Plane, Timer } from "lucide-react";
 import useCabinClassLabel from "../_hooks/useCabinClassLabel";
+import { formatFullDate, formatShortDate } from "../_utils/formatDate";
 
 type FlightCardProps = {
   flight: FlightSearchItem;
@@ -39,6 +40,16 @@ export default function FlightCard({
           {flight.available_seats} صندلی باقی مانده
         </span>
         <span className="text-primary bg-tint-1">{cabinClassLabel}</span>
+        <span className="text-gray-8 font-semibold! md:hidden">
+          {formatShortDate(flight.flight_date)}
+        </span>
+        <span className="text-gray-8 font-semibold! max-md:hidden">
+          {formatFullDate(flight.flight_date)}
+        </span>
+        <span className="text-gray-7 border-gray-3 ms-auto inline-flex items-center gap-1 border font-mono tracking-wider">
+          <span dir="ltr">{flight.flight_code}</span>
+          <Plane className="size-3.5" aria-hidden />
+        </span>
       </div>
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-3 md:w-110 md:gap-5">

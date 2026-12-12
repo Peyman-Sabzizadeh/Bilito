@@ -9,11 +9,13 @@ export default function ResultsBanner() {
         src={MobileResultsBanner}
         alt="Mobile results banner"
         className="w-full md:hidden"
+        loading="eager"
       />
       <Image
         src={DesktopResultsBanner}
         alt="Desktop results banner"
         className="w-full max-md:hidden"
+        loading="eager"
       />
     </>
   );

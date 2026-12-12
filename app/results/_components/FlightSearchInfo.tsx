@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Tooltip } from "@heroui/react";
 import useCabinClassLabel from "../_hooks/useCabinClassLabel";
-import { formatShortDate } from "../_utils/formatDate";
+import { formatFullDate, formatShortDate } from "../_utils/formatDate";
 
 type FlightSearchInfoProps = {
   searchValues: SearchValuesProps;
@@ -25,6 +25,7 @@ export default function FlightSearchInfo({
   setIsEditingSearch,
 }: FlightSearchInfoProps) {
   const {
+    tripType,
     from,
     to,
     departureDate,
@@ -36,7 +37,10 @@ export default function FlightSearchInfo({
   } = searchValues;
   const passengers = adult + child + infant;
   const cabinClassLabel = useCabinClassLabel(cabinClass ?? "—");
-  const departureDateFa = formatShortDate(departureDate);
+  const departureDateFa =
+    tripType === "round-trip"
+      ? formatShortDate(departureDate)
+      : formatFullDate(departureDate);
   const returnDateFa = formatShortDate(returnDate);
 
   return (

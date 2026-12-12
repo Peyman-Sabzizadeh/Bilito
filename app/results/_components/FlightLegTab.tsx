@@ -1,6 +1,5 @@
 import { Plane } from "lucide-react";
 import type { FlightSearchItem } from "../_hooks/useFlightResults";
-import { formatFullDate } from "../_utils/formatDate";
 
 type FlightLegTabProps = {
   leg: "outbound" | "return";
@@ -27,14 +26,15 @@ export default function FlightLegTab({
   return (
     <button
       type="button"
+      aria-pressed={isActive}
       disabled={disabled}
       onClick={onClick}
-      className={`${stateClass} flex flex-col items-center gap-2 rounded-lg border p-2 hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 max-md:w-full`}
+      className={`${stateClass} flex flex-col items-center gap-2 rounded-lg border p-2 transition-colors hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 max-md:w-full`}
     >
       <span className="flex w-full justify-between">
         <span className="text-gray-8 font-semibold">{title}</span>
-        <span className={!flight ? "hidden" : "font-medium"}>
-          {formatFullDate(flight?.flight_date)}
+        <span className="text-gray-7 font-mono tracking-wider">
+          <span dir="ltr">{flight?.flight_code}</span>
         </span>
       </span>
       {!flight ? (
