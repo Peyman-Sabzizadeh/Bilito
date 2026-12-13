@@ -1,3 +1,4 @@
+import type { FlightSortOrder } from "../_types/flightSortOrder";
 import type useFlightResults from "../_hooks/useFlightResults";
 import type { FlightSearchItem } from "../_hooks/useFlightResults";
 import { useState } from "react";
@@ -8,6 +9,7 @@ import FlightFilters from "./FlightFilters";
 import FlightCard from "./FlightCard";
 import FlightLegTab from "./FlightLegTab";
 import FlightSelectionAction from "./FlightSelectionAction";
+import FlightSortSelect from "./FlightSortSelect";
 
 type FlightResultsContentProps = ReturnType<typeof useFlightResults>;
 
@@ -18,6 +20,7 @@ export default function FlightResultsContent({
   isLoading,
   error,
 }: FlightResultsContentProps) {
+  const [sortOrder, setSortOrder] = useState<FlightSortOrder>("recommended");
   const { tripType, adult, child, infant } = searchValues;
   const totalPassengers = adult + child + infant;
   const [isEditingSearch, setIsEditingSearch] = useState(false);
@@ -62,6 +65,17 @@ export default function FlightResultsContent({
     adult * flight.adult_price_toman +
     child * flight.child_price_toman +
     infant * flight.infant_price_toman;
+
+  const sortedFlights =
+    sortOrder === "recommended"
+      ? currentFlights
+      : currentFlights.toSorted((a, b) => {
+          const diff =
+            calcTotalPrice(a, adult, child, infant) -
+            calcTotalPrice(b, adult, child, infant);
+
+          return sortOrder === "cheapest" ? diff : -diff;
+        });
 
   const isRoundTrip = tripType === "round-trip";
 
@@ -117,9 +131,10 @@ export default function FlightResultsContent({
             <button className="col-start-1 row-start-1 justify-self-start rounded-lg border px-4 py-2 md:hidden">
               فیلترها
             </button>
-            <div className="col-start-2 row-start-1 rounded-lg border px-4 py-2">
-              مرتب‌سازی
-            </div>
+            <FlightSortSelect
+              sortOrder={sortOrder}
+              setSortOrder={setSortOrder}
+            />
             <div className="col-span-2 row-start-2 rounded-lg border px-4 py-2 md:col-span-1 md:col-start-1 md:row-start-1">
               تقویم قیمتی
             </div>
@@ -144,7 +159,7 @@ export default function FlightResultsContent({
             )}
 
             <ul className="flex flex-col gap-4 md:gap-6">
-              {currentFlights.map((flight) => (
+              {sortedFlights.map((flight) => (
                 <FlightCard
                   key={flight.id}
                   flight={flight}
