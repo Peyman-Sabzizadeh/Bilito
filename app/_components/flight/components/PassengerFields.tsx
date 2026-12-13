@@ -6,7 +6,7 @@ export default function PassengerFields() {
   const passengers = useFlightSearch((state) => state.passengers);
   const setPassengers = useFlightSearch((state) => state.setPassengers);
   return (
-    <div className="flex w-64 flex-col gap-3 py-1">
+    <div className="flex w-64 flex-col gap-5 py-1">
       {passengerTypes.map(({ label, description, maxValue, type }) => (
         <PassengerNumberField
           key={type}

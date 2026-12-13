@@ -25,6 +25,7 @@ export default function PassengerNumberField({
       onChange={onChange}
     >
       <Label>{label}</Label>
+      <Description className="-mt-1.5 pb-1 text-xs">{description}</Description>
       <Tooltip delay={0} isDisabled={label === "بزرگسال" || adultCount > 0}>
         <Tooltip.Trigger>
           <NumberField.Group
@@ -40,7 +41,6 @@ export default function PassengerNumberField({
           <p>حداقل باید 1 بزرگسال انتخاب شود.</p>
         </Tooltip.Content>
       </Tooltip>
-      <Description>{description}</Description>
     </NumberField>
   );
 }
