@@ -1,4 +1,10 @@
-import { Accordion, Separator } from "@heroui/react";
+import {
+  Accordion,
+  I18nProvider,
+  Label,
+  Separator,
+  Slider,
+} from "@heroui/react";
 import { ChevronDown } from "lucide-react";
 
 export default function FlightFilters() {
@@ -11,7 +17,10 @@ export default function FlightFilters() {
         </button>
       </div>
       <Separator />
-      <Accordion allowsMultipleExpanded>
+      <Accordion
+        className="**:data-[slot=accordion-trigger]:px-0 **:data-[slot=accordion-trigger]:hover:bg-transparent [&_.accordion\_\_body-inner]:px-0"
+        allowsMultipleExpanded
+      >
         <Accordion.Item>
           <Accordion.Heading>
             <Accordion.Trigger className="group text-gray-8 gap-5 text-right transition">
@@ -20,7 +29,32 @@ export default function FlightFilters() {
             </Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
-            <Accordion.Body className="text-gray-7">بازه قیمتی</Accordion.Body>
+            <Accordion.Body className="text-gray-7">
+              <I18nProvider locale="en-US">
+                <Slider
+                  dir="ltr"
+                  className="w-full max-w-xs"
+                  defaultValue={[0, 1000]}
+                  // formatOptions={{ currency: "IRR", style: "currency" }}
+                  maxValue={1000}
+                  minValue={0}
+                  step={50}
+                >
+                  {/* <Label>Price Range</Label> */}
+                  <Slider.Output />
+                  <Slider.Track>
+                    {({ state }) => (
+                      <>
+                        <Slider.Fill />
+                        {state.values.map((_, i) => (
+                          <Slider.Thumb key={i} index={i} />
+                        ))}
+                      </>
+                    )}
+                  </Slider.Track>
+                </Slider>
+              </I18nProvider>
+            </Accordion.Body>
           </Accordion.Panel>
         </Accordion.Item>
         <Accordion.Item>
