@@ -1,7 +1,8 @@
 import type { FlightSortOrder } from "../_types/flightSortOrder";
 import type useFlightResults from "../_hooks/useFlightResults";
 import type { FlightSearchItem } from "../_hooks/useFlightResults";
-import { useState } from "react";
+import type { FlightFiltersState } from "../_types/flightFiltersState";
+import { useMemo, useState } from "react";
 import { Spinner } from "@heroui/react";
 import EditFlightSearch from "./EditFlightSearch";
 import FlightSearchInfo from "./FlightSearchInfo";
@@ -10,6 +11,7 @@ import FlightCard from "./FlightCard";
 import FlightLegTab from "./FlightLegTab";
 import FlightSelectionAction from "./FlightSelectionAction";
 import FlightSortSelect from "./FlightSortSelect";
+import { toMinutes } from "../_utils/time";
 
 type FlightResultsContentProps = ReturnType<typeof useFlightResults>;
 
@@ -20,25 +22,79 @@ export default function FlightResultsContent({
   isLoading,
   error,
 }: FlightResultsContentProps) {
-  const [sortOrder, setSortOrder] = useState<FlightSortOrder>("recommended");
+  const [activeLeg, setActiveLeg] = useState<"outbound" | "return">("outbound");
+  const currentFlights =
+    activeLeg === "outbound" ? outboundFlights : returnFlights;
   const { tripType, adult, child, infant } = searchValues;
+
+  const calcTotalPrice = (
+    flight: FlightSearchItem,
+    adult: number,
+    child: number,
+    infant: number,
+  ) =>
+    adult * flight.adult_price_toman +
+    child * flight.child_price_toman +
+    infant * flight.infant_price_toman;
+
+  const initialFilters = useMemo<FlightFiltersState>(() => {
+    const prices = currentFlights.map((flight) =>
+      calcTotalPrice(flight, adult, child, infant),
+    );
+
+    const departureTimes = currentFlights.map((flight) =>
+      toMinutes(flight.departure_time),
+    );
+
+    const airlines = [
+      ...new Set(
+        currentFlights
+          .map((flight) => flight.airline?.name_en)
+          .filter((name): name is string => Boolean(name)),
+      ),
+    ];
+
+    return {
+      priceRange: prices.length
+        ? [
+            Math.floor(Math.min(...prices) / 1_000_000) * 1_000_000,
+            Math.ceil(Math.max(...prices) / 1_000_000) * 1_000_000,
+          ]
+        : [0, 0],
+
+      departureTimeRange: departureTimes.length
+        ? [
+            Math.floor(Math.min(...departureTimes) / 30) * 30,
+            Math.ceil(Math.max(...departureTimes) / 30) * 30,
+          ]
+        : [0, 1440],
+
+      airlines,
+    };
+  }, [currentFlights, adult, child, infant]);
+
+  const [filters, setFilters] = useState<FlightFiltersState | null>(null);
+  const activeFilters = filters ?? { ...initialFilters, airlines: [] };
+
+  const changeLeg = (leg: "outbound" | "return") => {
+    setActiveLeg(leg);
+    setFilters(null);
+  };
+  const [sortOrder, setSortOrder] = useState<FlightSortOrder>("recommended");
   const totalPassengers = adult + child + infant;
   const [isEditingSearch, setIsEditingSearch] = useState(false);
 
-  const [activeLeg, setActiveLeg] = useState<"outbound" | "return">("outbound");
   const [selectedOutbound, setSelectedOutbound] =
     useState<FlightSearchItem | null>(null);
   const [selectedReturn, setSelectedReturn] = useState<FlightSearchItem | null>(
     null,
   );
-  const currentFlights =
-    activeLeg === "outbound" ? outboundFlights : returnFlights;
 
   const handleOutboundSelect = (flight: FlightSearchItem) => {
     setSelectedOutbound(flight);
     setSelectedReturn(null);
     if (tripType === "round-trip") {
-      setActiveLeg("return");
+      changeLeg("return");
     }
   };
 
@@ -55,16 +111,6 @@ export default function FlightResultsContent({
   const hasReturnFlights = returnFlights.length > 0;
   const hasFlights = hasOutboundFlights || hasReturnFlights;
   const showEditSearch = isEditingSearch || (!isLoading && !hasFlights);
-
-  const calcTotalPrice = (
-    flight: FlightSearchItem,
-    adult: number,
-    child: number,
-    infant: number,
-  ) =>
-    adult * flight.adult_price_toman +
-    child * flight.child_price_toman +
-    infant * flight.infant_price_toman;
 
   const sortedFlights =
     sortOrder === "recommended"
@@ -124,7 +170,12 @@ export default function FlightResultsContent({
       )}
       <div className="py-4 md:flex md:gap-6 md:py-8">
         <aside className="max-md:hidden md:sticky md:top-4 md:max-h-[calc(100vh-2rem)] md:self-start">
-          <FlightFilters />
+          <FlightFilters
+            resultsCount={9}
+            filters={activeFilters}
+            initialFilters={initialFilters}
+            setFilters={setFilters}
+          />
         </aside>
         <main className="flex min-w-0 flex-1 flex-col gap-6">
           <div className="grid grid-cols-[1fr_auto] items-center gap-4">
@@ -146,14 +197,14 @@ export default function FlightResultsContent({
                   leg="outbound"
                   flight={selectedOutbound}
                   isActive={activeLeg === "outbound"}
-                  onClick={() => setActiveLeg("outbound")}
+                  onClick={() => changeLeg("outbound")}
                 />
                 <FlightLegTab
                   leg="return"
                   flight={selectedReturn}
                   disabled={!selectedOutbound}
                   isActive={activeLeg === "return"}
-                  onClick={() => setActiveLeg("return")}
+                  onClick={() => changeLeg("return")}
                 />
               </div>
             )}
