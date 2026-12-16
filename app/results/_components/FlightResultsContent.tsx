@@ -179,77 +179,87 @@ export default function FlightResultsContent({
           onSearch={() => setIsEditingSearch(false)}
         />
       ) : (
-        <FlightSearchInfo
-          searchValues={searchValues}
-          error={error}
-          setIsEditingSearch={setIsEditingSearch}
-        />
-      )}
-      <div className="py-4 md:flex md:gap-6 md:py-8">
-        <aside className="max-md:hidden md:sticky md:top-4 md:max-h-[calc(100vh-2rem)] md:self-start">
-          <FlightFilters
-            resultsCount={9}
-            filters={activeFilters}
-            initialFilters={initialFilters}
-            setFilters={setFilters}
+        <>
+          <FlightSearchInfo
+            searchValues={searchValues}
+            error={error}
+            setIsEditingSearch={setIsEditingSearch}
           />
-        </aside>
-        <main className="flex min-w-0 flex-1 flex-col gap-6">
-          <div className="grid grid-cols-[1fr_auto] items-center gap-4">
-            <button className="col-start-1 row-start-1 justify-self-start rounded-lg border px-4 py-2 md:hidden">
-              فیلترها
-            </button>
-            <FlightSortSelect
-              sortOrder={sortOrder}
-              setSortOrder={setSortOrder}
-            />
-            <div className="col-span-2 row-start-2 rounded-lg border px-4 py-2 md:col-span-1 md:col-start-1 md:row-start-1">
-              تقویم قیمتی
-            </div>
-          </div>
-          <div className="flex flex-col gap-4 md:gap-6">
-            {tripType === "round-trip" && (
-              <div className="flex gap-2 text-xs max-md:justify-between md:gap-4 md:text-sm">
-                <FlightLegTab
-                  leg="outbound"
-                  flight={selectedOutbound}
-                  isActive={activeLeg === "outbound"}
-                  onClick={() => changeLeg("outbound")}
+          <div className="py-4 md:flex md:gap-6 md:py-8">
+            <aside className="max-md:hidden md:sticky md:top-4 md:max-h-[calc(100vh-2rem)] md:self-start">
+              <FlightFilters
+                resultsCount={9}
+                filters={activeFilters}
+                initialFilters={initialFilters}
+                setFilters={setFilters}
+              />
+            </aside>
+            <main className="flex min-w-0 flex-1 flex-col gap-6">
+              <div className="grid grid-cols-[1fr_auto] items-center gap-4">
+                <button className="col-start-1 row-start-1 justify-self-start rounded-lg border px-4 py-2 md:hidden">
+                  فیلترها
+                </button>
+                <FlightSortSelect
+                  sortOrder={sortOrder}
+                  setSortOrder={setSortOrder}
                 />
-                <FlightLegTab
-                  leg="return"
-                  flight={selectedReturn}
-                  disabled={!selectedOutbound}
-                  isActive={activeLeg === "return"}
-                  onClick={() => changeLeg("return")}
-                />
+                <div className="col-span-2 row-start-2 rounded-lg border px-4 py-2 md:col-span-1 md:col-start-1 md:row-start-1">
+                  تقویم قیمتی
+                </div>
               </div>
-            )}
-
-            <ul className="flex flex-col gap-4 md:gap-6">
-              {visibleFlights.map((flight) => (
-                <FlightCard
-                  key={flight.id}
-                  flight={flight}
-                  totalPassengers={totalPassengers}
-                  totalPrice={calcTotalPrice(flight, adult, child, infant)}
-                  selectLabel={selectLabel}
-                  onSelect={() =>
-                    activeLeg === "outbound"
-                      ? handleOutboundSelect(flight)
-                      : handleReturnSelect(flight)
-                  }
-                  isSelected={
-                    activeLeg === "outbound"
-                      ? selectedOutbound?.id === flight.id
-                      : selectedReturn?.id === flight.id
-                  }
-                />
-              ))}
-            </ul>
+              <div className="flex flex-col gap-4 md:gap-6">
+                {tripType === "round-trip" && (
+                  <div className="flex gap-2 text-xs max-md:justify-between md:gap-4 md:text-sm">
+                    <FlightLegTab
+                      leg="outbound"
+                      flight={selectedOutbound}
+                      isActive={activeLeg === "outbound"}
+                      onClick={() => changeLeg("outbound")}
+                    />
+                    <FlightLegTab
+                      leg="return"
+                      flight={selectedReturn}
+                      disabled={!selectedOutbound}
+                      isActive={activeLeg === "return"}
+                      onClick={() => changeLeg("return")}
+                    />
+                  </div>
+                )}
+                {currentFlights.length > 0 && visibleFlights.length === 0 ? (
+                  <FilteredEmpty onClearFilters={() => setFilters(null)} />
+                ) : (
+                  <ul className="flex flex-col gap-4 md:gap-6">
+                    {visibleFlights.map((flight) => (
+                      <FlightCard
+                        key={flight.id}
+                        flight={flight}
+                        totalPassengers={totalPassengers}
+                        totalPrice={calcTotalPrice(
+                          flight,
+                          adult,
+                          child,
+                          infant,
+                        )}
+                        selectLabel={selectLabel}
+                        onSelect={() =>
+                          activeLeg === "outbound"
+                            ? handleOutboundSelect(flight)
+                            : handleReturnSelect(flight)
+                        }
+                        isSelected={
+                          activeLeg === "outbound"
+                            ? selectedOutbound?.id === flight.id
+                            : selectedReturn?.id === flight.id
+                        }
+                      />
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </main>
           </div>
-        </main>
-      </div>
+        </>
+      )}
       <FlightSelectionAction
         totalPrice={totalPrice}
         totalPassengers={totalPassengers}
