@@ -12,6 +12,7 @@ import FlightLegTab from "./FlightLegTab";
 import FlightSelectionAction from "./FlightSelectionAction";
 import FlightSortSelect from "./FlightSortSelect";
 import { toMinutes } from "../_utils/time";
+import FilteredEmpty from "./FilteredEmpty";
 
 type FlightResultsContentProps = ReturnType<typeof useFlightResults>;
 
@@ -112,10 +113,26 @@ export default function FlightResultsContent({
   const hasFlights = hasOutboundFlights || hasReturnFlights;
   const showEditSearch = isEditingSearch || (!isLoading && !hasFlights);
 
-  const sortedFlights =
+  const [minPrice, maxPrice] = activeFilters.priceRange;
+  const [minTime, maxTime] = activeFilters.departureTimeRange;
+
+  const filteredFlights = currentFlights.filter((flight) => {
+    const price = calcTotalPrice(flight, adult, child, infant);
+    const departure = toMinutes(flight.departure_time);
+
+    const matchesPrice = price >= minPrice && price <= maxPrice;
+    const matchesTime = departure >= minTime && departure <= maxTime;
+    const matchesAirline =
+      activeFilters.airlines.length === 0 ||
+      activeFilters.airlines.includes(flight.airline?.name_en ?? "");
+
+    return matchesPrice && matchesTime && matchesAirline;
+  });
+
+  const visibleFlights =
     sortOrder === "recommended"
-      ? currentFlights
-      : currentFlights.toSorted((a, b) => {
+      ? filteredFlights
+      : filteredFlights.toSorted((a, b) => {
           const diff =
             calcTotalPrice(a, adult, child, infant) -
             calcTotalPrice(b, adult, child, infant);
@@ -210,7 +227,7 @@ export default function FlightResultsContent({
             )}
 
             <ul className="flex flex-col gap-4 md:gap-6">
-              {sortedFlights.map((flight) => (
+              {visibleFlights.map((flight) => (
                 <FlightCard
                   key={flight.id}
                   flight={flight}
