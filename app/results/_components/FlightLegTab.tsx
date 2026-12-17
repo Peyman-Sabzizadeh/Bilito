@@ -4,7 +4,6 @@ import type { FlightSearchItem } from "../_hooks/useFlightResults";
 type FlightLegTabProps = {
   leg: "outbound" | "return";
   flight: FlightSearchItem | null;
-  disabled?: boolean;
   isActive: boolean;
   onClick: () => void;
 };
@@ -12,7 +11,6 @@ type FlightLegTabProps = {
 export default function FlightLegTab({
   leg,
   flight,
-  disabled,
   isActive,
   onClick,
 }: FlightLegTabProps) {
@@ -27,7 +25,6 @@ export default function FlightLegTab({
     <button
       type="button"
       aria-pressed={isActive}
-      disabled={disabled}
       onClick={onClick}
       className={`${stateClass} flex flex-col items-center gap-2 rounded-lg border p-2 transition-colors hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 max-md:w-full`}
     >

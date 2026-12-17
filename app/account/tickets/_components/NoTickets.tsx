@@ -1,12 +1,12 @@
 import Image from "next/image";
-import noTickets from "../_assets/no-tickets.svg";
+import emptyState from "@/_assets/empty-state/empty-state.svg";
 import Link from "next/link";
 
 export default function NoTickets() {
   return (
     <div className="flex w-full flex-col items-center justify-center gap-8 text-center">
       <Image
-        src={noTickets}
+        src={emptyState}
         alt="تیکتی وجود ندارد!"
         className="h-40 w-auto md:h-50"
         loading="eager"

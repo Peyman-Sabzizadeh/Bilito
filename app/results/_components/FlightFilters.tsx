@@ -11,6 +11,7 @@ import { ChevronDown, Funnel } from "lucide-react";
 import { toTime } from "../_utils/time";
 
 export type FlightFiltersProps = {
+  disabled: boolean;
   resultsCount: number;
   filters: FlightFiltersState;
   initialFilters: FlightFiltersState;
@@ -18,6 +19,7 @@ export type FlightFiltersProps = {
 };
 
 export default function FlightFilters({
+  disabled,
   resultsCount,
   filters,
   initialFilters,
@@ -34,7 +36,10 @@ export default function FlightFilters({
     filters.airlines.length > 0;
 
   return (
-    <div className="border-gray-2 bg-gray-1 flex w-70 flex-col gap-4 rounded-lg border p-6 text-sm">
+    <div
+      inert={disabled}
+      className={`${disabled ? "opacity-50" : ""} border-gray-2 bg-gray-1 flex w-70 flex-col gap-4 rounded-lg border p-6 text-sm`}
+    >
       <span className="text-gray-8 m-auto flex items-center gap-1">
         <Funnel className="size-4" />
         <span>فیلترها</span>

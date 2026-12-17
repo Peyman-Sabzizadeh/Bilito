@@ -290,9 +290,9 @@ export default function useFlightResults() {
           if (noOutbound && (isOneWay || noReturn)) {
             throw new Error("پروازی با این مشخصات یافت نشد.");
           } else if (noOutbound) {
-            throw new Error("پرواز رفتی پیدا نشد.");
+            toast.danger("پرواز رفتی پیدا نشد.");
           } else if (noReturn) {
-            throw new Error("پرواز برگشتی پیدا نشد.");
+            toast.danger("پرواز برگشتی پیدا نشد.");
           }
         }
       } catch (error) {

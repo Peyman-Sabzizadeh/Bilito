@@ -14,6 +14,7 @@ import FlightSortSelect from "./FlightSortSelect";
 import { toMinutes } from "../_utils/time";
 import FilteredEmpty from "./FilteredEmpty";
 import MobileFlightFilters from "./MobileFlightFilters";
+import NoFlights from "./NoFlights";
 
 type FlightResultsContentProps = ReturnType<typeof useFlightResults>;
 
@@ -109,10 +110,11 @@ export default function FlightResultsContent({
       ? selectedOutbound !== null && selectedReturn !== null
       : selectedOutbound !== null;
 
-  const hasOutboundFlights = outboundFlights.length > 0;
-  const hasReturnFlights = returnFlights.length > 0;
-  const hasFlights = hasOutboundFlights || hasReturnFlights;
-  const showEditSearch = isEditingSearch || (!isLoading && !hasFlights);
+  const emptyMessage =
+    error ||
+    (activeLeg === "outbound"
+      ? `در این تاریخ پروازی برای ${searchValues.from} به ${searchValues.to} یافت نشد.`
+      : `در این تاریخ پروازی برای ${searchValues.to} به ${searchValues.from} یافت نشد.`);
 
   const [minPrice, maxPrice] = activeFilters.priceRange;
   const [minTime, maxTime] = activeFilters.departureTimeRange;
@@ -173,6 +175,7 @@ export default function FlightResultsContent({
   }
 
   const filterProps = {
+    disabled: currentFlights.length <= 1,
     resultsCount: visibleFlights.length,
     filters: activeFilters,
     initialFilters,
@@ -181,7 +184,7 @@ export default function FlightResultsContent({
 
   return (
     <div className="flex flex-col">
-      {showEditSearch ? (
+      {isEditingSearch ? (
         <EditFlightSearch
           searchValues={searchValues}
           onSearch={() => setIsEditingSearch(false)}
@@ -220,40 +223,43 @@ export default function FlightResultsContent({
                     <FlightLegTab
                       leg="return"
                       flight={selectedReturn}
-                      disabled={!selectedOutbound}
                       isActive={activeLeg === "return"}
                       onClick={() => changeLeg("return")}
                     />
                   </div>
                 )}
-                {currentFlights.length > 0 && visibleFlights.length === 0 ? (
+                {currentFlights.length === 0 ? (
+                  <NoFlights message={emptyMessage} />
+                ) : visibleFlights.length === 0 ? (
                   <FilteredEmpty onClearFilters={() => setFilters(null)} />
                 ) : (
                   <ul className="flex flex-col gap-4 md:gap-6">
-                    {visibleFlights.map((flight) => (
-                      <FlightCard
-                        key={flight.id}
-                        flight={flight}
-                        totalPassengers={totalPassengers}
-                        totalPrice={calcTotalPrice(
-                          flight,
-                          adult,
-                          child,
-                          infant,
-                        )}
-                        selectLabel={selectLabel}
-                        onSelect={() =>
-                          activeLeg === "outbound"
-                            ? handleOutboundSelect(flight)
-                            : handleReturnSelect(flight)
-                        }
-                        isSelected={
-                          activeLeg === "outbound"
-                            ? selectedOutbound?.id === flight.id
-                            : selectedReturn?.id === flight.id
-                        }
-                      />
-                    ))}
+                    <ul className="flex flex-col gap-4 md:gap-6">
+                      {visibleFlights.map((flight) => (
+                        <FlightCard
+                          key={flight.id}
+                          flight={flight}
+                          totalPassengers={totalPassengers}
+                          totalPrice={calcTotalPrice(
+                            flight,
+                            adult,
+                            child,
+                            infant,
+                          )}
+                          selectLabel={selectLabel}
+                          onSelect={() =>
+                            activeLeg === "outbound"
+                              ? handleOutboundSelect(flight)
+                              : handleReturnSelect(flight)
+                          }
+                          isSelected={
+                            activeLeg === "outbound"
+                              ? selectedOutbound?.id === flight.id
+                              : selectedReturn?.id === flight.id
+                          }
+                        />
+                      ))}
+                    </ul>
                   </ul>
                 )}
               </div>
