@@ -15,13 +15,15 @@ import { formatFullDate, formatShortDate } from "../_utils/formatDate";
 
 type FlightSearchInfoProps = {
   searchValues: SearchValuesProps;
-  error: string | null;
+  isOutboundEmpty: boolean;
+  isReturnEmpty: boolean;
   setIsEditingSearch: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 export default function FlightSearchInfo({
   searchValues,
-  error,
+  isOutboundEmpty,
+  isReturnEmpty,
   setIsEditingSearch,
 }: FlightSearchInfoProps) {
   const {
@@ -61,17 +63,11 @@ export default function FlightSearchInfo({
           ) : (
             <CalendarDaysIcon className="size-4.5 max-md:hidden" />
           )}
-          <span
-            className={error === "پرواز رفتی پیدا نشد." ? "line-through" : ""}
-          >
+          <span className={isOutboundEmpty ? "line-through" : ""}>
             {departureDateFa}
           </span>
           {returnDate && (
-            <span
-              className={
-                error === "پرواز برگشتی پیدا نشد." ? "line-through" : ""
-              }
-            >
+            <span className={isReturnEmpty ? "line-through" : ""}>
               ، {returnDateFa}
             </span>
           )}

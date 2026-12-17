@@ -193,7 +193,8 @@ export default function FlightResultsContent({
         <>
           <FlightSearchInfo
             searchValues={searchValues}
-            error={error}
+            isOutboundEmpty={!error && outboundFlights.length === 0}
+            isReturnEmpty={!error && returnFlights.length === 0}
             setIsEditingSearch={setIsEditingSearch}
           />
           <div className="py-4 md:flex md:gap-6 md:py-8">
