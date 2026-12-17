@@ -13,6 +13,7 @@ import FlightSelectionAction from "./FlightSelectionAction";
 import FlightSortSelect from "./FlightSortSelect";
 import { toMinutes } from "../_utils/time";
 import FilteredEmpty from "./FilteredEmpty";
+import MobileFlightFilters from "./MobileFlightFilters";
 
 type FlightResultsContentProps = ReturnType<typeof useFlightResults>;
 
@@ -171,6 +172,13 @@ export default function FlightResultsContent({
     );
   }
 
+  const filterProps = {
+    resultsCount: visibleFlights.length,
+    filters: activeFilters,
+    initialFilters,
+    setFilters,
+  };
+
   return (
     <div className="flex flex-col">
       {showEditSearch ? (
@@ -187,18 +195,11 @@ export default function FlightResultsContent({
           />
           <div className="py-4 md:flex md:gap-6 md:py-8">
             <aside className="max-md:hidden md:sticky md:top-4 md:max-h-[calc(100vh-2rem)] md:self-start">
-              <FlightFilters
-                resultsCount={9}
-                filters={activeFilters}
-                initialFilters={initialFilters}
-                setFilters={setFilters}
-              />
+              <FlightFilters {...filterProps} />
             </aside>
             <main className="flex min-w-0 flex-1 flex-col gap-6">
               <div className="grid grid-cols-[1fr_auto] items-center gap-4">
-                <button className="col-start-1 row-start-1 justify-self-start rounded-lg border px-4 py-2 md:hidden">
-                  فیلترها
-                </button>
+                <MobileFlightFilters {...filterProps} />
                 <FlightSortSelect
                   sortOrder={sortOrder}
                   setSortOrder={setSortOrder}

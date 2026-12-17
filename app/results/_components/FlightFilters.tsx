@@ -10,7 +10,7 @@ import {
 import { ChevronDown, Funnel } from "lucide-react";
 import { toTime } from "../_utils/time";
 
-type FlightFiltersProps = {
+export type FlightFiltersProps = {
   resultsCount: number;
   filters: FlightFiltersState;
   initialFilters: FlightFiltersState;
