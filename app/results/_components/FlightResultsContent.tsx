@@ -15,6 +15,7 @@ import { toMinutes } from "../_utils/time";
 import FilteredEmpty from "./FilteredEmpty";
 import MobileFlightFilters from "./MobileFlightFilters";
 import NoFlights from "./NoFlights";
+import { calcTotalPrice } from "../_utils/flight";
 
 type FlightResultsContentProps = ReturnType<typeof useFlightResults>;
 
@@ -29,16 +30,6 @@ export default function FlightResultsContent({
   const currentFlights =
     activeLeg === "outbound" ? outboundFlights : returnFlights;
   const { tripType, adult, child, infant } = searchValues;
-
-  const calcTotalPrice = (
-    flight: FlightSearchItem,
-    adult: number,
-    child: number,
-    infant: number,
-  ) =>
-    adult * flight.adult_price_toman +
-    child * flight.child_price_toman +
-    infant * flight.infant_price_toman;
 
   const initialFilters = useMemo<FlightFiltersState>(() => {
     const prices = currentFlights.map((flight) =>
