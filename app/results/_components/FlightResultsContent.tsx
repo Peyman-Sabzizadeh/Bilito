@@ -86,14 +86,16 @@ export default function FlightResultsContent({
 
   const handleOutboundSelect = (flight: FlightSearchItem) => {
     setSelectedOutbound(flight);
-    setSelectedReturn(null);
-    if (tripType === "round-trip") {
+    if (tripType === "round-trip" && !selectedReturn) {
       changeLeg("return");
     }
   };
 
   const handleReturnSelect = (flight: FlightSearchItem) => {
     setSelectedReturn(flight);
+    if (tripType === "round-trip" && !selectedOutbound) {
+      changeLeg("outbound");
+    }
   };
 
   const isSelectionComplete =
@@ -226,32 +228,30 @@ export default function FlightResultsContent({
                   <FilteredEmpty onClearFilters={() => setFilters(null)} />
                 ) : (
                   <ul className="flex flex-col gap-4 md:gap-6">
-                    <ul className="flex flex-col gap-4 md:gap-6">
-                      {visibleFlights.map((flight) => (
-                        <FlightCard
-                          key={flight.id}
-                          flight={flight}
-                          totalPassengers={totalPassengers}
-                          totalPrice={calcTotalPrice(
-                            flight,
-                            adult,
-                            child,
-                            infant,
-                          )}
-                          selectLabel={selectLabel}
-                          onSelect={() =>
-                            activeLeg === "outbound"
-                              ? handleOutboundSelect(flight)
-                              : handleReturnSelect(flight)
-                          }
-                          isSelected={
-                            activeLeg === "outbound"
-                              ? selectedOutbound?.id === flight.id
-                              : selectedReturn?.id === flight.id
-                          }
-                        />
-                      ))}
-                    </ul>
+                    {visibleFlights.map((flight) => (
+                      <FlightCard
+                        key={flight.id}
+                        flight={flight}
+                        totalPassengers={totalPassengers}
+                        totalPrice={calcTotalPrice(
+                          flight,
+                          adult,
+                          child,
+                          infant,
+                        )}
+                        selectLabel={selectLabel}
+                        onSelect={() =>
+                          activeLeg === "outbound"
+                            ? handleOutboundSelect(flight)
+                            : handleReturnSelect(flight)
+                        }
+                        isSelected={
+                          activeLeg === "outbound"
+                            ? selectedOutbound?.id === flight.id
+                            : selectedReturn?.id === flight.id
+                        }
+                      />
+                    ))}
                   </ul>
                 )}
               </div>
@@ -259,12 +259,14 @@ export default function FlightResultsContent({
           </div>
         </>
       )}
-      <FlightSelectionAction
-        totalPrice={totalPrice}
-        totalPassengers={totalPassengers}
-        isVisible={isSelectionComplete}
-        onContinue={handleContinue}
-      />
+      {!isEditingSearch && (
+        <FlightSelectionAction
+          totalPrice={totalPrice}
+          totalPassengers={totalPassengers}
+          isVisible={isSelectionComplete}
+          onContinue={handleContinue}
+        />
+      )}
     </div>
   );
 }
