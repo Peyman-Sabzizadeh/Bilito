@@ -1,4 +1,4 @@
-import type { FlightFiltersState } from "../_types/flightFiltersState";
+import type { FlightFiltersProps } from "../_types/flightFiltersProps";
 import {
   Accordion,
   Checkbox,
@@ -9,20 +9,6 @@ import {
 } from "@heroui/react";
 import { ChevronDown, Funnel } from "lucide-react";
 import { toTime } from "../_utils/time";
-
-export type FlightFiltersProps = {
-  disabled: boolean;
-  activeFilterState: {
-    price: boolean;
-    time: boolean;
-    airlines: boolean;
-  };
-  isFiltered: boolean;
-  resultsCount: number;
-  filters: FlightFiltersState;
-  initialFilters: FlightFiltersState;
-  setFilters: React.Dispatch<React.SetStateAction<FlightFiltersState | null>>;
-};
 
 export default function FlightFilters({
   disabled,

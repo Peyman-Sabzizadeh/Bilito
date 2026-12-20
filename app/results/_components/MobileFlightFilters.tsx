@@ -1,6 +1,7 @@
+import type { FlightFiltersProps } from "../_types/flightFiltersProps";
 import { Button, Modal } from "@heroui/react";
 import { Funnel } from "lucide-react";
-import FlightFilters, { type FlightFiltersProps } from "./FlightFilters";
+import FlightFilters from "./FlightFilters";
 
 export default function MobileFlightFilters(props: FlightFiltersProps) {
   return (
