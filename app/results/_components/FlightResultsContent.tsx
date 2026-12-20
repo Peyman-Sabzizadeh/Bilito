@@ -159,6 +159,30 @@ export default function FlightResultsContent({
       ? "انتخاب پرواز رفت"
       : "انتخاب پرواز برگشت";
 
+  const [initialMinPrice, initialMaxPrice] = initialFilters.priceRange;
+  const [initialMinTime, initialMaxTime] = initialFilters.departureTimeRange;
+
+  const activeFilterState = {
+    price:
+      activeFilters.priceRange[0] !== initialMinPrice ||
+      activeFilters.priceRange[1] !== initialMaxPrice,
+    time:
+      activeFilters.departureTimeRange[0] !== initialMinTime ||
+      activeFilters.departureTimeRange[1] !== initialMaxTime,
+    airlines: activeFilters.airlines.length > 0,
+  };
+  const isFiltered = Object.values(activeFilterState).some(Boolean);
+
+  const filterProps = {
+    disabled: currentFlights.length <= 1,
+    activeFilterState,
+    isFiltered,
+    resultsCount: visibleFlights.length,
+    filters: activeFilters,
+    initialFilters,
+    setFilters,
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-30">
@@ -166,15 +190,6 @@ export default function FlightResultsContent({
       </div>
     );
   }
-
-  const filterProps = {
-    disabled: currentFlights.length <= 1,
-    resultsCount: visibleFlights.length,
-    filters: activeFilters,
-    initialFilters,
-    setFilters,
-  };
-
   return (
     <div className="flex flex-col">
       {isEditingSearch ? (

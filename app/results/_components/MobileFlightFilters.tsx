@@ -9,9 +9,16 @@ export default function MobileFlightFilters(props: FlightFiltersProps) {
         isIconOnly
         variant="ghost"
         aria-label="فیلتر پروازها"
-        className="col-start-1 row-start-1 justify-self-start md:hidden"
+        className="relative col-start-1 row-start-1 justify-self-start md:hidden"
       >
         <Funnel className="text-gray-7 size-5" />
+        {props.isFiltered && (
+          <span
+            role="img"
+            aria-label="فیلتر فعال"
+            className="bg-primary absolute -inset-e-0.5 -top-0.5 size-2 rounded-full"
+          />
+        )}
       </Button>
       <Modal.Backdrop>
         <Modal.Container placement="center">

@@ -12,6 +12,12 @@ import { toTime } from "../_utils/time";
 
 export type FlightFiltersProps = {
   disabled: boolean;
+  activeFilterState: {
+    price: boolean;
+    time: boolean;
+    airlines: boolean;
+  };
+  isFiltered: boolean;
   resultsCount: number;
   filters: FlightFiltersState;
   initialFilters: FlightFiltersState;
@@ -20,21 +26,13 @@ export type FlightFiltersProps = {
 
 export default function FlightFilters({
   disabled,
+  activeFilterState,
+  isFiltered,
   resultsCount,
   filters,
   initialFilters,
   setFilters,
 }: FlightFiltersProps) {
-  const [minPrice, maxPrice] = initialFilters.priceRange;
-  const [minTime, maxTime] = initialFilters.departureTimeRange;
-
-  const isFiltered =
-    filters.priceRange[0] !== minPrice ||
-    filters.priceRange[1] !== maxPrice ||
-    filters.departureTimeRange[0] !== minTime ||
-    filters.departureTimeRange[1] !== maxTime ||
-    filters.airlines.length > 0;
-
   return (
     <div
       inert={disabled}
@@ -64,7 +62,15 @@ export default function FlightFilters({
         <Accordion.Item id="price">
           <Accordion.Heading>
             <Accordion.Trigger className="group text-gray-8 gap-5 text-right transition">
-              قیمت
+              <span>
+                <span>قیمت</span>
+                {activeFilterState.price && (
+                  <span
+                    className="bg-primary ms-2 inline-block size-2 rounded-full"
+                    aria-label="فیلتر قیمت فعال"
+                  />
+                )}
+              </span>
               <ChevronDown className="size-4 shrink-0 duration-250 group-aria-expanded:-rotate-180" />
             </Accordion.Trigger>
           </Accordion.Heading>
@@ -115,7 +121,15 @@ export default function FlightFilters({
         <Accordion.Item id="time">
           <Accordion.Heading>
             <Accordion.Trigger className="group text-gray-8 gap-5 text-right transition">
-              زمان حرکت
+              <span>
+                <span>زمان حرکت</span>
+                {activeFilterState.time && (
+                  <span
+                    className="bg-primary ms-2 inline-block size-2 rounded-full"
+                    aria-label="فیلتر زمان حرکت فعال"
+                  />
+                )}
+              </span>
               <ChevronDown className="size-4 shrink-0 duration-250 group-aria-expanded:-rotate-180" />
             </Accordion.Trigger>
           </Accordion.Heading>
@@ -166,7 +180,15 @@ export default function FlightFilters({
         <Accordion.Item id="airline">
           <Accordion.Heading>
             <Accordion.Trigger className="group text-gray-8 gap-5 text-right transition">
-              شرکت هواپیمایی
+              <span>
+                <span>شرکت هواپیمایی</span>
+                {activeFilterState.airlines && (
+                  <span
+                    className="bg-primary ms-2 inline-block size-2 rounded-full"
+                    aria-label="فیلتر شرکت هواپیمایی فعال"
+                  />
+                )}
+              </span>
               <ChevronDown className="size-4 shrink-0 duration-250 group-aria-expanded:-rotate-180" />
             </Accordion.Trigger>
           </Accordion.Heading>
