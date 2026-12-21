@@ -16,6 +16,7 @@ import FilteredEmpty from "./FilteredEmpty";
 import MobileFlightFilters from "./MobileFlightFilters";
 import NoFlights from "./NoFlights";
 import { calcTotalPrice } from "../_utils/flight";
+import PriceCalendar from "./PriceCalendar";
 
 type FlightResultsContentProps = ReturnType<typeof useFlightResults>;
 
@@ -216,9 +217,7 @@ export default function FlightResultsContent({
                   sortOrder={sortOrder}
                   setSortOrder={setSortOrder}
                 />
-                <div className="col-span-2 row-start-2 rounded-lg border px-4 py-2 md:col-span-1 md:col-start-1 md:row-start-1">
-                  تقویم قیمتی
-                </div>
+                <PriceCalendar leg={activeLeg} searchValues={searchValues} />
               </div>
               <div className="flex flex-col gap-4 md:gap-6">
                 {tripType === "round-trip" && (
