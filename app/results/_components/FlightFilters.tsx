@@ -20,10 +20,7 @@ export default function FlightFilters({
   setFilters,
 }: FlightFiltersProps) {
   return (
-    <div
-      inert={disabled}
-      className={`${disabled ? "opacity-50" : ""} border-gray-2 bg-gray-1 flex w-70 flex-col gap-4 rounded-lg border p-6 text-sm`}
-    >
+    <div className="border-gray-2 bg-gray-1 flex w-70 flex-col gap-4 rounded-lg border p-6 text-sm">
       <span className="text-gray-8 m-auto flex items-center gap-1">
         <Funnel className="size-4" />
         <span>فیلترها</span>
@@ -41,8 +38,9 @@ export default function FlightFilters({
       </div>
       <Separator />
       <Accordion
-        defaultExpandedKeys={["price"]}
-        className="**:data-[slot=accordion-trigger]:px-1 **:data-[slot=accordion-trigger]:hover:bg-transparent [&_.accordion\_\_body-inner]:px-1"
+        inert={disabled}
+        defaultExpandedKeys={!disabled ? ["price"] : undefined}
+        className={`${disabled ? "opacity-50" : ""} **:data-[slot=accordion-trigger]:px-1 **:data-[slot=accordion-trigger]:hover:bg-transparent [&_.accordion\_\_body-inner]:px-1`}
         allowsMultipleExpanded
       >
         <Accordion.Item id="price">

@@ -48,6 +48,9 @@ export default function PriceCalendarDay({
   if (day.isDisabled || isUnavailable) {
     return (
       <div
+        title={
+          day.isDisabled ? "امکان انتخاب این تاریخ نیست" : "پروازی موجود نیست"
+        }
         aria-disabled="true"
         aria-current={day.isSelected ? "date" : undefined}
         className={`${className} cursor-not-allowed`}
