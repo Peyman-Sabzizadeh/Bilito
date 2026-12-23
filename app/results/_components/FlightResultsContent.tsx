@@ -2,8 +2,6 @@ import type { FlightSortOrder } from "../_types/flightSortOrder";
 import type useFlightResults from "../_hooks/useFlightResults";
 import type { FlightSearchItem } from "../_hooks/useFlightResults";
 import type { FlightFiltersState } from "../_types/flightFiltersState";
-import { useMemo, useState } from "react";
-import { Spinner } from "@heroui/react";
 import EditFlightSearch from "./EditFlightSearch";
 import FlightSearchInfo from "./FlightSearchInfo";
 import FlightFilters from "./FlightFilters";
@@ -11,12 +9,17 @@ import FlightCard from "./FlightCard";
 import FlightLegTab from "./FlightLegTab";
 import FlightSelectionAction from "./FlightSelectionAction";
 import FlightSortSelect from "./FlightSortSelect";
-import { toMinutes } from "../_utils/time";
 import FilteredEmpty from "./FilteredEmpty";
 import MobileFlightFilters from "./MobileFlightFilters";
 import NoFlights from "./NoFlights";
-import { calcTotalPrice } from "../_utils/flight";
 import PriceCalendar from "./PriceCalendar";
+import useBookingNavigation from "../_hooks/useBookingNavigation";
+import { useMemo, useState } from "react";
+import { Spinner, toast } from "@heroui/react";
+import { toMinutes } from "../_utils/time";
+import { calcTotalPrice } from "../_utils/flight";
+import { useAuth } from "@/_providers/AuthProvider";
+import { useAuthModal } from "@/_store/authModalStore";
 
 type FlightResultsContentProps = ReturnType<typeof useFlightResults>;
 
@@ -27,6 +30,12 @@ export default function FlightResultsContent({
   isLoading,
   error,
 }: FlightResultsContentProps) {
+  const { isAuthenticated } = useAuth();
+  const { onOpenChange } = useAuthModal();
+  const { navigateToBooking } = useBookingNavigation();
+
+  const [isNavigating, setIsNavigating] = useState(false);
+
   const [activeLeg, setActiveLeg] = useState<"outbound" | "return">("outbound");
   const currentFlights =
     activeLeg === "outbound" ? outboundFlights : returnFlights;
@@ -151,7 +160,27 @@ export default function FlightResultsContent({
   const totalPrice = outboundPrice + returnPrice;
 
   const handleContinue = () => {
-    console.log({ selectedOutbound, selectedReturn, totalPrice });
+    if (!selectedOutbound) return;
+
+    if (isRoundTrip && !selectedReturn) {
+      return;
+    }
+
+    if (!isAuthenticated) {
+      toast.info("برای ادامه ابتدا وارد حساب کاربری خود شوید.");
+      onOpenChange(true);
+      return;
+    }
+
+    setIsNavigating(true);
+
+    navigateToBooking({
+      outboundId: selectedOutbound.id,
+      returnId: isRoundTrip ? selectedReturn?.id : undefined,
+      adult: searchValues.adult,
+      child: searchValues.child,
+      infant: searchValues.infant,
+    });
   };
 
   const selectLabel = !isRoundTrip
@@ -279,6 +308,7 @@ export default function FlightResultsContent({
           totalPassengers={totalPassengers}
           isVisible={isSelectionComplete}
           onContinue={handleContinue}
+          isLoading={isNavigating}
         />
       )}
     </div>

@@ -1,8 +1,11 @@
+import { Button, Spinner } from "@heroui/react";
+
 type FlightSelectionActionProps = {
   totalPrice: number;
   totalPassengers: number;
   isVisible: boolean;
   onContinue: () => void;
+  isLoading: boolean;
 };
 
 export default function FlightSelectionAction({
@@ -10,6 +13,7 @@ export default function FlightSelectionAction({
   totalPassengers,
   isVisible,
   onContinue,
+  isLoading,
 }: FlightSelectionActionProps) {
   if (!isVisible) return null;
 
@@ -24,13 +28,13 @@ export default function FlightSelectionAction({
             {totalPrice.toLocaleString("fa-IR")} تومان
           </span>
         </div>
-        <button
-          type="button"
+        <Button
+          isPending={isLoading}
           onClick={onContinue}
-          className="bg-primary hover:bg-shade-1 cursor-pointer rounded-lg px-8 py-3 text-sm text-white transition-colors"
+          className="bg-primary hover:bg-shade-1 h-auto min-w-36 cursor-pointer rounded-lg px-8 py-3 text-sm font-normal text-white transition-colors md:h-auto"
         >
-          ادامه و رزرو
-        </button>
+          {isLoading ? <Spinner size="sm" color="current" /> : "ادامه و رزرو"}
+        </Button>
       </div>
     </div>
   );
