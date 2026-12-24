@@ -1,5 +1,6 @@
 "use client";
 
+import type { City } from "@/_hooks/useCities";
 import LocationListBox from "./LocationListBox";
 import LocationSearchField from "./LocationSearchField";
 import {
@@ -19,12 +20,14 @@ type LocationSearchProps = {
   location: "مبدا" | "مقصد";
   submitAttempted: boolean;
   isLoading: boolean;
+  cities: City[];
 };
 
 export default function LocationSearch({
   location,
   submitAttempted,
   isLoading,
+  cities,
 }: LocationSearchProps) {
   const selectedKey = useFlightSearch((state) =>
     location === "مبدا" ? state.origin : state.destination,
@@ -56,7 +59,7 @@ export default function LocationSearch({
       <AutocompletePopover placement="top" className="h-80 w-60">
         <AutocompleteFilter filter={contains}>
           <LocationSearchField />
-          <LocationListBox />
+          <LocationListBox cities={cities}/>
         </AutocompleteFilter>
       </AutocompletePopover>
       <div className="relative">

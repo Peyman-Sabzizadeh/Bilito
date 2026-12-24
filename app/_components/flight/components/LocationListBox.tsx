@@ -1,4 +1,4 @@
-import useCities from "@/_hooks/useCities";
+import type { City } from "@/_hooks/useCities";
 import { useFlightSearch } from "@/_store/flightSearchStore";
 import {
   Description,
@@ -8,8 +8,11 @@ import {
   ListBoxItemIndicator,
 } from "@heroui/react";
 
-export default function LocationListBox() {
-  const { cities } = useCities();
+type LocationListBoxProps = {
+  cities: City[];
+};
+
+export default function LocationListBox({ cities }: LocationListBoxProps) {
   const flightType = useFlightSearch((state) => state.flightType);
 
   const filteredCities =
