@@ -21,7 +21,7 @@ export default function PriceCalendar({
     searchValues.departureDate,
     searchValues.returnDate,
   );
-  const prices = usePriceCalendar(
+  const { prices, isLoading } = usePriceCalendar(
     days.map((day) => day.date),
     leg,
     searchValues,
@@ -29,7 +29,14 @@ export default function PriceCalendar({
 
   if (days.length === 0) return null;
 
-  const swiper = <PriceCalendarSwiper leg={leg} days={days} prices={prices} />;
+  const swiper = (
+    <PriceCalendarSwiper
+      leg={leg}
+      days={days}
+      prices={prices}
+      isLoading={isLoading}
+    />
+  );
 
   return (
     <div className="col-span-2 row-start-2 min-w-0 md:col-span-1 md:col-start-1 md:row-start-1">

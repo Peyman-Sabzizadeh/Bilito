@@ -11,12 +11,14 @@ type PriceCalendarSwiperProps = {
   leg: "outbound" | "return";
   days: CalendarDay[];
   prices: Record<string, number | null>;
+  isLoading: boolean;
 };
 
 export default function PriceCalendarSwiper({
   leg,
   days,
   prices,
+  isLoading,
 }: PriceCalendarSwiperProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -49,6 +51,7 @@ export default function PriceCalendarSwiper({
               day={day}
               price={prices[day.date] ?? null}
               href={getHref(day.date)}
+              isLoading={isLoading}
             />
           </SwiperSlide>
         ))}

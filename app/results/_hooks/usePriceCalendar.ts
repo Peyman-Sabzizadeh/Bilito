@@ -18,7 +18,7 @@ export default function usePriceCalendar(
   dates: string[],
   leg: "outbound" | "return",
   searchValues: PriceCalendarParams,
-): PriceMap {
+): { prices: PriceMap; isLoading: boolean } {
   const { from, to, flightType, cabinClass, adult, child, infant } =
     searchValues;
 
@@ -163,5 +163,13 @@ export default function usePriceCalendar(
     infant,
   ]);
 
-  return result.key === requestKey ? result.prices : createEmptyPrices(dates);
+  const canFetch = Boolean(
+    datesKey && origin && destination && cabinClass && adult >= 1,
+  );
+  const isReady = result.key === requestKey;
+
+  return {
+    prices: isReady ? result.prices : createEmptyPrices(dates),
+    isLoading: canFetch && !isReady,
+  };
 }

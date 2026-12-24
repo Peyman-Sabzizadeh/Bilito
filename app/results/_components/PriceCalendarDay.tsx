@@ -1,19 +1,22 @@
 import Link from "next/link";
 import { formatFullDate, formatShortDate } from "../_utils/formatDate";
 import type { CalendarDay } from "../_utils/calendarDates";
+import { Skeleton } from "@heroui/react";
 
 type PriceCalendarDayProps = {
   day: CalendarDay;
   price: number | null;
   href: string;
+  isLoading: boolean;
 };
 
 export default function PriceCalendarDay({
   day,
   price,
   href,
+  isLoading,
 }: PriceCalendarDayProps) {
-  const isUnavailable = !day.isDisabled && price === null;
+  const isUnavailable = !day.isDisabled && !isLoading && price === null;
 
   const stateClass = day.isSelected
     ? "border-primary bg-tint-1"
@@ -37,11 +40,15 @@ export default function PriceCalendarDay({
         <span className="md:hidden">{formatShortDate(day.date)}</span>
         <span className="max-md:hidden">{formatFullDate(day.date)}</span>
       </span>
-      <span
-        className={`${day.isSelected ? "text-primary" : "text-gray-8"} font-medium`}
-      >
-        {priceText}
-      </span>
+      {isLoading && !day.isDisabled ? (
+        <Skeleton className="h-4 w-16 rounded md:h-5 md:w-20" />
+      ) : (
+        <span
+          className={`${day.isSelected ? "text-primary" : "text-gray-8"} font-medium`}
+        >
+          {priceText}
+        </span>
+      )}
     </>
   );
 
