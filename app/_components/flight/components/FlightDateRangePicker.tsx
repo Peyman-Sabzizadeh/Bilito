@@ -1,5 +1,6 @@
 "use client";
 
+import { today, getLocalTimeZone } from "@internationalized/date";
 import { useRef } from "react";
 import {
   DateField,
@@ -21,6 +22,8 @@ export default function FlightDateRangePicker({
   submitAttempted,
   isLoading,
 }: FlightDateRangePickerProps) {
+  const now = today(getLocalTimeZone());
+
   const tripType = useFlightSearch((state) => state.tripType);
   const rangeDate = useFlightSearch((state) => state.rangeDate);
   const setRangeDate = useFlightSearch((state) => state.setRangeDate);
@@ -87,6 +90,7 @@ export default function FlightDateRangePicker({
         <DateRangePicker.Popover className="w-82 max-w-none">
           <RangeCalendar
             aria-label="Flight dates"
+            minValue={now}
             className="w-auto max-w-none"
           >
             <RangeCalendar.Header>

@@ -1,5 +1,6 @@
 "use client";
 
+import { today, getLocalTimeZone } from "@internationalized/date";
 import { useFlightSearch } from "@/_store/flightSearchStore";
 import {
   Calendar,
@@ -21,6 +22,8 @@ export default function FlightDatePicker({
   submitAttempted,
   isLoading,
 }: FlightDatePickerProps) {
+  const now = today(getLocalTimeZone());
+
   const tripType = useFlightSearch((state) => state.tripType);
   const departureDate = useFlightSearch((state) => state.departureDate);
   const setDepartureDate = useFlightSearch((state) => state.setDepartureDate);
@@ -65,7 +68,11 @@ export default function FlightDatePicker({
           </DateField.Suffix>
         </DateField.Group>
         <DatePicker.Popover className="w-82 max-w-none">
-          <Calendar aria-label="Flight date" className="w-auto max-w-none">
+          <Calendar
+            aria-label="Flight date"
+            minValue={now}
+            className="w-auto max-w-none"
+          >
             <Calendar.Header>
               <Calendar.YearPickerTrigger>
                 <Calendar.YearPickerTriggerHeading />
