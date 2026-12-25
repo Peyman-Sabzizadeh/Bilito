@@ -70,7 +70,7 @@ export default function FlightDatePicker({
         <DatePicker.Popover className="w-82 max-w-none">
           <Calendar
             aria-label="Flight date"
-            minValue={now}
+            isDateUnavailable={(date) => date.compare(now) < 0}
             className="w-auto max-w-none"
           >
             <Calendar.Header>

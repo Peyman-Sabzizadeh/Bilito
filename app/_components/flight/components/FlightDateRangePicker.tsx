@@ -90,7 +90,7 @@ export default function FlightDateRangePicker({
         <DateRangePicker.Popover className="w-82 max-w-none">
           <RangeCalendar
             aria-label="Flight dates"
-            minValue={now}
+            isDateUnavailable={(date) => date.compare(now) < 0}
             className="w-auto max-w-none"
           >
             <RangeCalendar.Header>
