@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/_utils/supabase/client";
 import { useSearchParams } from "next/navigation";
 import type { CabinClassValue } from "@/_types/cabinClass";
 import { toast } from "@heroui/react";
+import { addGuestSearchHistory } from "@/_utils/searchHistory";
+import { useAuth } from "@/_providers/AuthProvider";
 
 const FLIGHT_SELECT = `
   id,
@@ -120,6 +122,8 @@ export type SearchValuesProps = {
 
 export default function useFlightResults() {
   const searchParams = useSearchParams();
+  const { user } = useAuth();
+  const lastRecordedSearch = useRef<string | null>(null);
 
   const initialSearchValues: SearchValuesProps = {
     flightType: "international",
@@ -256,6 +260,50 @@ export default function useFlightResults() {
           throw new Error("برای شهر مبدأ یا مقصد فرودگاهی پیدا نشد.");
         }
 
+        const searchKey = JSON.stringify([flightType, origin, destination]);
+
+        if (lastRecordedSearch.current !== searchKey) {
+          lastRecordedSearch.current = searchKey;
+
+          try {
+            if (!user) {
+              addGuestSearchHistory({
+                flightType,
+                from: origin,
+                to: destination,
+              });
+            } else {
+              const { data: lastSearch, error: historyError } = await supabase
+                .from("search_history")
+                .select("flight_type, from_city, to_city")
+                .eq("user_id", user.id)
+                .order("created_at", { ascending: false })
+                .limit(1)
+                .maybeSingle();
+
+              if (historyError) throw historyError;
+
+              const isDuplicate =
+                lastSearch?.flight_type === flightType &&
+                lastSearch?.from_city === origin &&
+                lastSearch?.to_city === destination;
+
+              if (!isDuplicate) {
+                const { error } = await supabase.from("search_history").insert({
+                  user_id: user.id,
+                  flight_type: flightType,
+                  from_city: origin,
+                  to_city: destination,
+                });
+
+                if (error) throw error;
+              }
+            }
+          } catch (error) {
+            console.error("Failed to save search history:", error);
+          }
+        }
+
         const commonParams = {
           isInternational: flightType === "international",
           cabinClass,
@@ -319,7 +367,7 @@ export default function useFlightResults() {
     return () => {
       isMounted = false;
     };
-  }, [searchParams]);
+  }, [searchParams, user]);
 
   return {
     searchValues,

@@ -790,6 +790,34 @@ export type Database = {
         }
         Relationships: []
       }
+      search_history: {
+        Row: {
+          created_at: string
+          flight_type: Database["public"]["Enums"]["flight_type"]
+          from_city: string
+          id: string
+          to_city: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          flight_type: Database["public"]["Enums"]["flight_type"]
+          from_city: string
+          id?: string
+          to_city: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          flight_type?: Database["public"]["Enums"]["flight_type"]
+          from_city?: string
+          id?: string
+          to_city?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       support_tickets: {
         Row: {
           created_at: string
@@ -936,6 +964,7 @@ export type Database = {
         | "premium-business"
         | "first"
         | "premium-first"
+      flight_type: "domestic" | "international"
       profile_gender: "male" | "female"
     }
     CompositeTypes: {
@@ -1073,6 +1102,7 @@ export const Constants = {
         "first",
         "premium-first",
       ],
+      flight_type: ["domestic", "international"],
       profile_gender: ["male", "female"],
     },
   },
