@@ -12,6 +12,10 @@ import {
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/_utils/supabase/client";
 import type { Profile } from "@/_types/profile";
+import {
+  clearGuestSearchHistory,
+  getGuestSearchHistory,
+} from "@/_utils/searchHistory";
 
 type AuthContextType = {
   user: User | null;
@@ -41,6 +45,7 @@ export default function AuthProvider({
   const [isLoading, setIsLoading] = useState(false);
 
   const currentUserIdRef = useRef<string | null>(initialUser?.id ?? null);
+  const isSyncingHistoryRef = useRef(false);
 
   const refreshProfile = useCallback(async () => {
     const userId = user?.id;
@@ -86,6 +91,34 @@ export default function AuthProvider({
       setProfile(data);
     };
 
+    const syncGuestSearchHistory = async (userId: string) => {
+      if (isSyncingHistoryRef.current) return;
+
+      const history = getGuestSearchHistory();
+
+      if (!history.length) return;
+
+      isSyncingHistoryRef.current = true;
+
+      try {
+        const rows = history.map((item) => ({
+          user_id: userId,
+          flight_type: item.flightType,
+          from_city: item.from,
+          to_city: item.to,
+        }));
+
+        const { error } = await supabase.from("search_history").insert(rows);
+        if (error) throw error;
+        clearGuestSearchHistory();
+        window.dispatchEvent(new Event("search-history-updated"));
+      } catch (error) {
+        console.error("Failed to sync guest search history:", error);
+      } finally {
+        isSyncingHistoryRef.current = false;
+      }
+    };
+
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
@@ -102,13 +135,17 @@ export default function AuthProvider({
       if (event === "INITIAL_SESSION") {
         currentUserIdRef.current = nextUser?.id ?? null;
         setUser(nextUser);
-
         if (!nextUser) {
           setProfile(null);
-        } else if (nextUser.id !== initialUser?.id) {
-          setProfile(null);
+        } else {
+          if (nextUser.id !== initialUser?.id) {
+            setProfile(null);
+            setTimeout(() => {
+              void loadProfile(nextUser.id);
+            }, 0);
+          }
           setTimeout(() => {
-            void loadProfile(nextUser.id);
+            void syncGuestSearchHistory(nextUser.id);
           }, 0);
         }
 
@@ -124,9 +161,11 @@ export default function AuthProvider({
           setProfile(null);
         } else {
           setProfile(null);
-
           setTimeout(() => {
             void loadProfile(nextUser.id);
+          }, 0);
+          setTimeout(() => {
+            void syncGuestSearchHistory(nextUser.id);
           }, 0);
         }
       }
