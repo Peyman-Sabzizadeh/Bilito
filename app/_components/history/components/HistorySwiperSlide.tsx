@@ -3,11 +3,12 @@ import RouteButton from "./RouteButton";
 
 type HistorySwiperSlideProps = {
   item: {
-    id: number;
+    id: string;
+    flightType: "domestic" | "international";
     from: string;
     to: string;
   };
-  removeItem: (id: number) => void;
+  removeItem: (id: string) => void;
 };
 
 export default function HistorySwiperSlide({

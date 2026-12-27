@@ -2,29 +2,23 @@
 
 import Container from "../Container";
 import { useState } from "react";
-import { flightRoutes } from "@/_data/flightRoutes";
 import NavigationButton from "./components/NavigationButton";
 import SearchHistoryHeader from "./components/SearchHistoryHeader";
 import HistorySwiper from "./components/HistorySwiper";
 import EmptyHistory from "./components/EmptyHistory";
+import useSearchHistory from "@/_hooks/useSearchHistory";
 
 export default function SearchHistory() {
   const [nextEl, setNextEl] = useState<HTMLButtonElement | null>(null);
   const [prevEl, setPrevEl] = useState<HTMLButtonElement | null>(null);
-  const [history, setHistory] = useState(flightRoutes);
-  const isEmpty = history.length === 0
-  const removeItem = (id: number) => {
-    setHistory((prev) => prev.filter((item) => item.id !== id));
-  };
-  const clearAll = () => {
-    setHistory([]);
-  };
+  const { history, isLoading, removeItem, clearAll } = useSearchHistory();
+  const isEmpty = history.length === 0;
+  if (isLoading) return null;
+
   return (
     <Container className="flex flex-col gap-4 pt-6">
-      <SearchHistoryHeader clearAll={clearAll} isEmpty={isEmpty}/>
-      {!history.length ? (
-        <EmptyHistory />
-      ) : (
+      <SearchHistoryHeader clearAll={clearAll} isEmpty={isEmpty} />
+      {!isEmpty ? (
         <div className="flex gap-9">
           <NavigationButton type="prev" setElement={setPrevEl} />
           <HistorySwiper
@@ -35,6 +29,8 @@ export default function SearchHistory() {
           />
           <NavigationButton type="next" setElement={setNextEl} />
         </div>
+      ) : (
+        <EmptyHistory />
       )}
     </Container>
   );

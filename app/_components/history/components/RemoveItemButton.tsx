@@ -2,8 +2,8 @@ import { Button } from "@heroui/react";
 import { XSquare } from "lucide-react";
 
 type RemoveItemButtonProps = {
-  itemId: number;
-  removeItem: (id: number) => void;
+  itemId: string;
+  removeItem: (id: string) => void;
 };
 
 export default function RemoveItemButton({
@@ -14,7 +14,7 @@ export default function RemoveItemButton({
     <Button
       isIconOnly
       onPress={() => removeItem(itemId)}
-      className="text-gray-6 size-auto bg-transparent hover:bg-transparent"
+      className="text-gray-6 hover:text-error-1 size-auto bg-transparent hover:bg-transparent"
     >
       <XSquare />
     </Button>

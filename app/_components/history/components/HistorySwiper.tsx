@@ -8,11 +8,12 @@ type HistorySwiperProps = {
   nextEl: HTMLButtonElement | null;
   prevEl: HTMLButtonElement | null;
   history: {
-    id: number;
+    id: string;
+    flightType: "domestic" | "international";
     from: string;
     to: string;
   }[];
-  removeItem: (id: number) => void;
+  removeItem: (id: string) => void;
 };
 
 export default function HistorySwiper({
