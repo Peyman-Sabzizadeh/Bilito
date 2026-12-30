@@ -1,3 +1,5 @@
+import BookingStepper from "./_components/BookingStepper";
+
 export default function page() {
-  return <h1>Booking page</h1>;
+  return <BookingStepper step="passengers" />;
 }
